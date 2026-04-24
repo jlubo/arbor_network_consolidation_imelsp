@@ -1,0 +1,28 @@
+#!/bin/bash
+
+#SBATCH -J classical_protocols
+#SBATCH -t 02:00:00
+#SBATCH -p medium
+#SBATCH -n 1
+#SBATCH -c 1
+#--SBATCH -G V100:1
+#SBATCH -o out/%J_out
+#SBATCH -o out/%J_err
+#SBATCH -C cascadelake
+#SBATCH --mem=20G
+
+# build necessary catalogue (also sets the environment to run custom Arbor installation)
+source build_catalogue_cluster
+
+# prepare environment
+module load miniforge3
+source activate myenv_std4 #myenv_arbor
+
+# run the simulations (with `-plot=0`)
+source run_smallnet2_STET "runner_invoked" 0
+source run_smallnet2_WTET "runner_invoked" 0
+source run_smallnet2_SLFS "runner_invoked" 0
+source run_smallnet2_WLFS "runner_invoked" 0
+
+# exit environment
+conda deactivate

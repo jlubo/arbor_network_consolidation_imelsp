@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# check if this script has been invoked by runner (indicated by command line argument)
+if [ "$1" != "runner_invoked" ]; then
+    # build necessary catalogue (also sets the environment to run custom Arbor installation)
+    source build_catalogue
+fi
+
+# run the simulation (note that the Ca contributions are without in vivo adjustment!)
+python3.10 ./arborNetworkConsolidation.py -runtime=3620 -s_desc="smallnet2, dt=0.2ms, 1h, WLFS" -dt=0.2 -config_file="config_smallnet2_WLFS.json" -sample_curr=0 -output_period=10

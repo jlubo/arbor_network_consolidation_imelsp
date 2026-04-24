@@ -1,0 +1,1 @@
+screen -d -m /bin/bash run_smallnet2_4h_STET

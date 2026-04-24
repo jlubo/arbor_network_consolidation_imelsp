@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# build necessary catalogue (also sets the environment to run custom Arbor installation)
+source build_catalogue
+
+# run simulations
+source run_smallnet2_1h_STET "runner_invoked"
+source run_smallnet2_1h_WTET "runner_invoked"
+source run_smallnet2_1h_SLFS "runner_invoked"
+source run_smallnet2_1h_WLFS "runner_invoked"

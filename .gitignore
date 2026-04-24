@@ -1,0 +1,12 @@
+.coverage
+*.svg
+*.png
+*.so
+*.bak
+*.log
+*.tar.gz
+*/
+!mechanisms/
+!extract/
+!extract/analysis/
+
